@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Static Relay, a fictional streetwear storefront and interactive portfolio prototype.">
+  <title>Static Relay — Streetwear Prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./store.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#drop">Skip to collection</a>
+  <header class="masthead" id="top">
+    <a class="wordmark" href="#top" aria-label="Static Relay home">Static Relay<span class="wordmark-mark" aria-hidden="true">.</span></a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#drop">The drop</a>
+      <a href="#lookbook">Lookbook</a>
+    </nav>
+    <button class="bag-trigger" id="open-bag" type="button" aria-haspopup="dialog">Bag <span id="bag-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" data-chapter="0" aria-labelledby="campaign-title">
+      <div class="campaign-copy">
+        <p class="eyebrow campaign-index" id="campaign-index">Collection 01</p>
+        <h1 id="campaign-title">Dead Air</h1>
+        <p class="campaign-description" id="campaign-description">Heavyweight layers for the hours after dark.</p>
+        <a class="button hero-cta" href="#drop">Explore the drop</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-photo" src="./assets/after-hours.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+        <div class="garment" id="hero-garment">
+          <img id="campaign-image" src="./assets/nightshift-hoodie.png" alt="" width="512" height="512">
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="chapter-controls" role="group" aria-label="Collection chapters">
+          <button type="button" data-chapter-button="0" aria-label="Dead Air" aria-pressed="true">01</button>
+          <button type="button" data-chapter-button="1" aria-label="Off Band" aria-pressed="false">02</button>
+          <button type="button" data-chapter-button="2" aria-label="Night Transit" aria-pressed="false">03</button>
+        </div>
+        <p id="campaign-caption" class="eyebrow">From the Dead Air lookbook</p>
+      </div>
+      <span class="sr-only" id="chapter-status" aria-live="polite"></span>
+    </section>
+
+    <section class="drop section-pad" id="drop" aria-labelledby="drop-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="drop-title">The drop</h2>
+        </div>
+        <p>Washed cotton, utility nylon, and the layers in between.</p>
+      </div>
+      <div class="catalog-bar">
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button type="button" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" data-filter="Tops" aria-pressed="false">Tops</button>
+          <button type="button" data-filter="Bottoms" aria-pressed="false">Bottoms</button>
+          <button type="button" data-filter="Accessories" aria-pressed="false">Accessories</button>
+        </div>
+        <p id="product-count" aria-live="polite"></p>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="lookbook-image">
+        <img src="./assets/after-hours.jpg" alt="Two models in streetwear walking through a concrete parking structure" loading="lazy" width="1536" height="1024">
+      </div>
+      <div class="lookbook-copy">
+        <p class="eyebrow">Collection 01 / Lookbook</p>
+        <h2 id="lookbook-title">After hours</h2>
+        <p>Washed black and dusty neutrals under the last lights of the city. The first Static Relay collection is built around roomy layers and durable fabrics.</p>
+        <a class="button button-light" href="#drop">Shop the collection</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="#top" aria-label="Static Relay home">Static Relay<span class="wordmark-mark" aria-hidden="true">.</span></a>
+    <p>Fictional streetwear storefront · Portfolio prototype</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
+    <div class="product-detail">
+      <div class="detail-photo"><img id="detail-image" alt=""></div>
+      <form id="add-to-bag" class="detail-copy">
+        <p class="eyebrow" id="detail-category"></p>
+        <h2 id="product-title"></h2>
+        <p class="detail-price" id="detail-price"></p>
+        <p id="detail-description"></p>
+        <fieldset id="size-fieldset">
+          <legend>Size</legend>
+          <div class="sizes" id="size-options"></div>
+        </fieldset>
+        <button class="button button-dark" type="submit">Add to bag</button>
+      </form>
+      <button class="close product-close" type="button" data-close="product-dialog" aria-label="Close product details">×</button>
+    </div>
+  </dialog>
+
+  <dialog id="bag-dialog" class="bag-dialog" aria-labelledby="bag-title">
+    <div class="bag-inner">
+      <header class="bag-header">
+        <h2 id="bag-title">Your bag</h2>
+        <button class="close" type="button" data-close="bag-dialog" aria-label="Close bag">×</button>
+      </header>
+      <div class="bag-lines" id="bag-lines"></div>
+      <div class="bag-totals">
+        <p><strong>Subtotal</strong> <strong id="bag-total">$0</strong></p>
+        <button class="button button-dark" type="button" id="demo-checkout">Preview checkout</button>
+        <p id="checkout-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
