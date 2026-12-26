@@ -91,6 +91,13 @@ grid.addEventListener("click", (event) => {
   document.querySelector("#detail-description").textContent = activeProduct.description;
   document.querySelector("#size-options").innerHTML = activeProduct.sizes.map((size) => `
     <label><input type="radio" name="size" value="${size}" required ${activeProduct.sizes.length === 1 ? "checked" : ""}><span>${size}</span></label>`).join("");
+  const fit = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Fit & sizing";
+  summary.style.cursor = "pointer";
+  fit.append(summary, activeProduct.category === "Bottoms" ? "Choose your waist measurement in inches. The leg is cut wide." : activeProduct.category === "Tops" ? "Choose your usual letter size for the intended relaxed silhouette. Size up for extra layering room." : activeProduct.description);
+  document.querySelector("#size-fieldset details")?.remove();
+  document.querySelector("#size-fieldset").append(fit);
   productDialog.showModal();
   productDialog.querySelector(".close").focus();
 });
@@ -102,6 +109,7 @@ function renderBag() {
   document.querySelector("#bag-total").textContent = money(total);
   checkout.disabled = count === 0;
   checkoutStatus.textContent = "";
+  checkout.textContent = "Preview checkout";
   bagLines.innerHTML = count === 0 ? '<p class="empty">Your bag is empty.</p>' : bag.map((line, index) => {
     const product = inventory.get(line.id);
     return `<article class="bag-line">
@@ -155,7 +163,24 @@ bagLines.addEventListener("click", (event) => {
 
 document.querySelector("#open-bag").addEventListener("click", () => bagDialog.showModal());
 checkout.addEventListener("click", () => {
-  checkoutStatus.textContent = "You reached the end of the demo checkout. No order was placed.";
+  if (!bag.length) return;
+  if (checkout.textContent === "Close preview") {
+    checkoutStatus.replaceChildren();
+    checkout.textContent = "Preview checkout";
+    return;
+  }
+  const heading = document.createElement("strong");
+  heading.textContent = "Order preview";
+  const lines = bag.map(line => {
+    const product = inventory.get(line.id);
+    const row = document.createElement("span");
+    row.style.display = "block";
+    row.textContent = line.quantity+" × "+product.name+" / "+line.size+" · "+money(product.price*line.quantity);
+    return row;
+  });
+  checkoutStatus.replaceChildren(heading,...lines,"Merchandise total "+document.querySelector("#bag-total").textContent+" · Demo only. No payment or order.");
+  checkout.textContent = "Close preview";
+  checkoutStatus.scrollIntoView({block:"nearest"});
 });
 document.querySelectorAll("[data-close]").forEach((button) => {
   button.addEventListener("click", () => document.getElementById(button.dataset.close).close());
